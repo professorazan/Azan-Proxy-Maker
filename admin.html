@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azan Proxy Maker - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Azan Proxy</h2>
+                <small>Admin Panel</small>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">← Back to App</a></li>
+                <li class="active"><a href="#dashboard">Admin Dashboard</a></li>
+                <li><a href="#providers">Provider Management</a></li>
+                <li><a href="#users">User Management</a></li>
+                <li><a href="#logs">Audit Logs</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <!-- Admin Dashboard -->
+            <div id="dashboard" class="view active">
+                <div class="header">
+                    <h1>Admin Dashboard</h1>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p class="stat-number" id="total-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Proxies</h3>
+                        <p class="stat-number" id="total-proxies">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Provider Health</h3>
+                        <p class="stat-number" id="provider-health">100%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>System Status</h3>
+                        <p class="stat-number status-green">Online</p>
+                    </div>
+                </div>
+
+                <div class="admin-sections">
+                    <div class="admin-card">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="checkAllProviders()">Check All Providers</button>
+                            <button class="btn-secondary" onclick="viewAuditLogs()">View Audit Logs</button>
+                            <button class="btn-warning" onclick="clearOldLogs()">Clear Old Logs</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Recent Activity</h3>
+                        <div id="admin-activity-list" class="activity-list">
+                            <!-- Admin activity will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Provider Management -->
+            <div id="providers" class="view">
+                <div class="header">
+                    <h1>Provider Management</h1>
+                    <button class="btn-primary" onclick="addProvider()">Add Provider</button>
+                </div>
+
+                <div class="providers-list" id="providers-list">
+                    <!-- Providers will be populated -->
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div id="users" class="view">
+                <div class="header">
+                    <h1>User Management</h1>
+                </div>
+
+                <div class="users-table">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Credits</th>
+                                <th>Last Active</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Users will be populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Audit Logs -->
+            <div id="logs" class="view">
+                <div class="header">
+                    <h1>Audit Logs</h1>
+                    <button class="btn-secondary" onclick="exportLogs()">Export Logs</button>
+                </div>
+
+                <div class="logs-container" id="logs-container">
+                    <!-- Logs will be populated -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

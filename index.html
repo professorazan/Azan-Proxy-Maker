@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azan Proxy Maker - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Azan Proxy</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#request">Request Proxies</a></li>
+                <li><a href="#my-proxies">My Proxies</a></li>
+                <li><a href="#billing">Billing</a></li>
+                <li id="admin-link" style="display:none;"><a href="admin.html">Admin Panel</a></li>
+            </ul>
+            <div class="user-menu">
+                <span id="user-email">user@example.com</span>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard" class="view active">
+                <div class="header">
+                    <h1>Dashboard</h1>
+                    <button class="btn-primary" onclick="showView('request')">Request Proxies</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Available Credits</h3>
+                        <p class="stat-number" id="credit-balance">150</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Proxies</h3>
+                        <p class="stat-number" id="active-proxies">24</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Requests Today</h3>
+                        <p class="stat-number" id="daily-requests">3</p>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="activity-list" class="activity-list">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Request Proxies View -->
+            <div id="request" class="view">
+                <div class="header">
+                    <h1>Request Proxies</h1>
+                    <button class="btn-secondary" onclick="showView('dashboard')">← Back to Dashboard</button>
+                </div>
+
+                <form id="proxy-request-form" class="request-form">
+                    <div class="form-group">
+                        <label for="proxy-type">Proxy Type</label>
+                        <select id="proxy-type" required>
+                            <option value="residential">Residential</option>
+                            <option value="static">Static</option>
+                            <option value="datacenter">Datacenter</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="countries">Countries</label>
+                        <select id="countries" multiple required>
+                            <option value="US">United States</option>
+                            <option value="GB">United Kingdom</option>
+                            <option value="DE">Germany</option>
+                            <option value="PK">Pakistan</option>
+                            <option value="CA">Canada</option>
+                            <option value="AU">Australia</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select multiple countries</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="min-quantity">Minimum Quantity</label>
+                        <input type="number" id="min-quantity" min="1" max="1000" value="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="protocol">Protocol</label>
+                        <select id="protocol">
+                            <option value="http">HTTP</option>
+                            <option value="socks5">SOCKS5</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Request Proxies</button>
+                        <button type="button" class="btn-secondary" onclick="showView('dashboard')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- My Proxies View -->
+            <div id="my-proxies" class="view">
+                <div class="header">
+                    <h1>My Proxies</h1>
+                    <button class="btn-primary" onclick="refreshProxies()">Refresh</button>
+                </div>
+
+                <div class="proxies-list" id="proxies-list">
+                    <!-- Proxies will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Billing View -->
+            <div id="billing" class="view">
+                <div class="header">
+                    <h1>Billing & Credits</h1>
+                </div>
+
+                <div class="billing-info">
+                    <div class="credit-balance">
+                        <h3>Current Balance</h3>
+                        <p class="balance-amount" id="current-balance">150 credits</p>
+                    </div>
+
+                    <div class="purchase-section">
+                        <h3>Purchase Credits</h3>
+                        <div class="credit-packages">
+                            <div class="credit-package">
+                                <h4>100 Credits</h4>
+                                <p>$10.00</p>
+                                <button class="btn-primary" onclick="purchaseCredits(100)">Purchase</button>
+                            </div>
+                            <div class="credit-package">
+                                <h4>500 Credits</h4>
+                                <p>$45.00</p>
+                                <button class="btn-primary" onclick="purchaseCredits(500)">Purchase</button>
+                            </div>
+                            <div class="credit-package">
+                                <h4>1000 Credits</h4>
+                                <p>$80.00</p>
+                                <button class="btn-primary" onclick="purchaseCredits(1000)">Purchase</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progress-modal" class="modal">
+        <div class="modal-content">
+            <h3>Processing Your Request</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-stats">
+                <div>Fetched: <span id="stat-fetched">0</span></div>
+                <div>Checked: <span id="stat-checked">0</span></div>
+                <div class="green">Green: <span id="stat-green">0</span></div>
+            </div>
+            <button class="btn-secondary" onclick="hideProgressModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
